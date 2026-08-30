@@ -128,7 +128,45 @@ correo.addEventListener("blur", function () {
 
 // 🎟️ FEATURE 3: límite de talleres seleccionables
 
+document.addEventListener("DOMContentLoaded", function () {
 
+    const talleres = document.querySelectorAll('input[name="taller"]');
+
+    const contadorTalleres = document.createElement("small");
+
+    contadorTalleres.textContent = "Talleres seleccionados: 0 de 2";
+
+    document.getElementById("grupo-talleres").appendChild(contadorTalleres);
+
+    console.log(talleres);
+
+    talleres.forEach(function (taller) {
+
+    taller.addEventListener("change", function () {
+
+        const seleccionados = document.querySelectorAll('input[name="taller"]:checked');
+
+        console.log(seleccionados.length);
+
+        contadorTalleres.textContent = "Talleres seleccionados: " + seleccionados.length + " de 2";
+
+        if (seleccionados.length >=2) {
+          talleres.forEach(function (taller) {
+
+            if (!taller.checked){
+              taller.disabled = true;
+
+            }
+          });
+        } else {
+          talleres.forEach(function (taller) {
+            taller.disabled = false;
+          });
+        }
+    });
+});
+
+});
 
 
 
