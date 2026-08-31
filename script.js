@@ -174,6 +174,70 @@ document.addEventListener("DOMContentLoaded", function () {
 // 💰 FEATURE 4: cálculo del total de la inscripción
 
 
+const modalidades = document.querySelectorAll('input[name="modalidad"]');
+
+const adicionales = document.querySelectorAll('input[name="adicional"]');
+
+const valorTotal = document.getElementById("valor-total");
+
+
+function calcularTotal() {
+
+    let total = 0;
+
+    modalidades.forEach(function (modalidad) {
+
+        if (modalidad.checked) {
+
+            total += Number(modalidad.dataset.precio);
+
+        }
+
+    });
+
+
+    adicionales.forEach(function (adicional) {
+
+        if (adicional.checked) {
+
+            total += Number(adicional.dataset.precio);
+
+        }
+
+    });
+
+     // se muestra en total es signo dinero.
+     // tolocal... hace que el resultado del dinero se muestre en pesos colombianos.
+    valorTotal.textContent = "$" + total.toLocaleString("es-CO");
+
+}
+
+
+modalidades.forEach(function (modalidad) {
+
+    modalidad.addEventListener("change", function () {
+
+        calcularTotal();
+
+    });
+
+});
+
+
+adicionales.forEach(function (adicional) {
+
+    adicional.addEventListener("change", function () {
+
+        calcularTotal();
+
+    });
+
+});
+
+
+calcularTotal();
+
+
 
 
 // 👥 FEATURE 5: registro de acompañantes
