@@ -177,3 +177,60 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 // 👥 FEATURE 5: registro de acompañantes
+
+const nombreAcompanante = document.getElementById("acompanante-nombre");
+//estamos guardando cada elemente html en una variable para poder manipularlo y leer su valor.
+const parentescoAcompanante = document.getElementById("acompanante-parentesco");
+
+const btnAgregarAcompanante = document.getElementById("btn-agregar-acompanante");
+
+const listaAcompanantes = document.getElementById("lista-acompanantes");
+
+
+btnAgregarAcompanante.addEventListener("click", function () {
+//cuando se hace click en el boton agg acompañante se ejecuta la funicon.
+    console.log("Se hizo clic en agregar acompañante");
+    //probar en consola que se hace click en el boton agregar acompañante.
+
+    const nombre = nombreAcompanante.value.trim();
+    //obtiene lo que escriba en el campo nombre 
+    //trim elimina espacios vacios al inicio y al final. 
+
+    if (nombre === "") {
+
+      //si el campo nombre esta vacio, se muestra alerta de escriba el nombre del acompañante. 
+
+      alert("Escriba el nombre del acompañante ");
+      return;
+        //detiene la funcion si el campo nombres esta vacio y no permite agregar el acompañante a la lista.  
+    }
+
+        //cuenta cuantos hijos tiene la lista 
+    if (listaAcompanantes.children.length >=4) {
+      alert( "no puedes agregar mas de 4 acompañantes ");
+      return;
+      //si hay mas de 4 acompañantes muestra el mesaje y detiene la funcion.
+    }
+
+    const parentesco = parentescoAcompanante.value;
+    
+     //creamos un elemento li para agregarlo a la lista de acompañantes.
+    const item = document.createElement("li");
+    //item para agregar el nombre y parentesco del acompañante a la lista de acompañantes.
+    item.textContent = nombre + " - " + parentesco;
+
+    //creaos un boton para aeliminar cada acompañante de la lista de acompañantes.
+    const btnEliminar = document.createElement("button");
+
+    btnEliminar.textContent = "Eliminar";   //boton para eliminar el acompañante.
+
+    btnEliminar.addEventListener("click", function () {
+      item.remove();  //cuando se hace click en el boton eliminar se elimina el acompañante de la lista.
+    });
+
+
+    item.appendChild(btnEliminar);    //se pone el boton a cada acompañante aggdo. 
+
+    listaAcompanantes.appendChild(item);
+
+});
